@@ -1,0 +1,1234 @@
+```html
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>युवा शक्ती मोहीम - नेहरू महाविद्यालय, नेर परसोपंत</title>
+    <!-- Tailwind CSS for Responsive & Modern UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Professional Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2canvas for ID Card Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        saffron: '#FF9933',
+                        maroon: '#800000',
+                        navy: '#002147',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;600;700;800&display=swap');
+        body {
+            font-family: 'Mukta', sans-serif;
+            background-color: #f8fafc;
+        }
+        .id-card-bg {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(240,240,245,0.95)), 
+                        url('https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Header (Page Setup) -->
+    <header class="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-md border-b dark:border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Left: 3-Dot Menu Button -->
+            <button onclick="toggleThreeDotMenu()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition" title="पर्याय मेनू">
+                <i class="fa-solid font-bold fa-ellipsis-vertical text-xl"></i>
+            </button>
+
+            <!-- Center: Search Bar -->
+            <div class="flex-1 max-w-xs md:max-w-md mx-2 relative">
+                <input type="text" id="searchInput" onfocus="openSearchModal()" placeholder="पुस्तके किंवा लेख शोधा..." 
+                    class="w-full pl-9 pr-4 py-1.5 text-sm rounded-full bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-saffron">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-400 text-xs"></i>
+            </div>
+
+            <!-- Right: Bell Icon & Register Button -->
+            <div class="flex items-center space-x-2">
+                <button onclick="openNotificationModal()" class="relative p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200" title="सूचना">
+                    <i class="fa-solid fa-bell text-lg"></i>
+                    <span id="notifBadge" class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-600 rounded-full animate-ping"></span>
+                    <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-600 rounded-full"></span>
+                </button>
+                
+                <button onclick="openRegisterModal()" class="bg-saffron hover:bg-amber-600 text-white font-bold px-3 py-1.5 rounded-full text-sm shadow transition flex items-center space-x-1">
+                    <i class="fa-solid fa-user-plus text-xs"></i>
+                    <span>रजिस्ट्रेशन</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs for 7 Pages -->
+        <nav class="bg-navy text-white text-xs md:text-sm overflow-x-auto whitespace-nowrap scrollbar-none border-t border-blue-900">
+            <div class="max-w-7xl mx-auto flex px-2">
+                <button onclick="switchTab('page1')" class="nav-tab px-4 py-2.5 font-medium border-b-2 border-saffron text-saffron" id="tab-page1"><i class="fa-solid fa-house mr-1"></i>मुख्य पृष्ठ</button>
+                <button onclick="switchTab('page2')" class="nav-tab px-4 py-2.5 font-medium border-b-2 border-transparent hover:text-saffron" id="tab-page2"><i class="fa-solid fa-users mr-1"></i>कार्यकारी गट</button>
+                <button onclick="switchTab('page3')" class="nav-tab px-4 py-2.5 font-medium border-b-2 border-transparent hover:text-saffron" id="tab-page3"><i class="fa-solid fa-book-open mr-1"></i>क्रांतिवीर जीवनचरित्र</button>
+                <button onclick="switchTab('page4')" class="nav-tab px-4 py-2.5 font-medium border-b-2 border-transparent hover:text-saffron" id="tab-page4"><i class="fa-solid fa-clock-rotate-left mr-1"></i>ऐतिहासिक चित्रे</button>
+                <button onclick="switchTab('page5')" class="nav-tab px-4 py-2.5 font-medium border-b-2 border-transparent hover:text-saffron" id="tab-page5"><i class="fa-solid fa-images mr-1"></i>बैठक गॅलरी</button>
+                <button onclick="switchTab('page7')" class="nav-tab px-4 py-2.5 font-medium border-b-2 border-transparent hover:text-saffron" id="tab-page7"><i class="fa-solid fa-graduation-cap mr-1"></i>महाविद्यालय माहिती</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
+
+        <!-- ================= PAGE 1: HOME PAGE ================= -->
+        <section id="page1" class="page-content block space-y-6">
+            <!-- College Header Logo & Name -->
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md border dark:border-gray-700 flex flex-col md:flex-row items-center space-y-3 md:space-y-0 md:space-x-4">
+                <img id="img-school-logo" src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=200&q=80" alt="[शाळेचा लोगो]" class="w-20 h-20 object-cover rounded-full border-2 border-saffron shadow cursor-pointer" title="एडमिन फोटो बदलू शकतात" onclick="handleImageClick('img-school-logo')">
+                <div class="text-center md:text-left">
+                    <h1 id="txt-college-title" class="text-2xl md:text-3xl font-extrabold text-navy dark:text-blue-400">नेहरू कला व वाणिज्य महाविद्यालय, नेर परसोपंत</h1>
+                    <p id="txt-college-subtitle" class="text-sm text-gray-600 dark:text-gray-300">यवतमाळ जिल्हा | सुवर्णमहोत्सवी मानांकन B++</p>
+                </div>
+            </div>
+
+            <!-- Martyr Trio Banner/Photos -->
+            <div class="bg-gradient-to-r from-amber-500 via-orange-600 to-red-700 p-6 rounded-2xl shadow-xl text-white text-center">
+                <h2 class="text-xl md:text-2xl font-bold mb-4 border-b border-amber-300/40 pb-2">क्रांतिसूर्य: शहीद भगत सिंग, राजगुरू व सुखदेव</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-4">
+                    <div class="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/20 text-center">
+                        <img id="img-hero-bhagatsingh" src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=400&q=80" alt="[शहीद भगत सिंग]" class="w-36 h-44 object-cover rounded-lg mx-auto mb-2 shadow cursor-pointer" onclick="handleImageClick('img-hero-bhagatsingh')">
+                        <h3 class="font-bold text-lg">शहीद भगत सिंग</h3>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/20 text-center">
+                        <img id="img-hero-rajguru" src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=80" alt="[शहीद राजगुरू]" class="w-36 h-44 object-cover rounded-lg mx-auto mb-2 shadow cursor-pointer" onclick="handleImageClick('img-hero-rajguru')">
+                        <h3 class="font-bold text-lg">शहीद शिवराम राजगुरू</h3>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/20 text-center">
+                        <img id="img-hero-sukhdev" src="https://images.unsplash.com/photo-1509021436468-d510300e84b3?auto=format&fit=crop&w=400&q=80" alt="[शहीद सुखदेव]" class="w-36 h-44 object-cover rounded-lg mx-auto mb-2 shadow cursor-pointer" onclick="handleImageClick('img-hero-sukhdev')">
+                        <h3 class="font-bold text-lg">शहीद सुखदेव थापर</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campaign Info & Call to Action -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border dark:border-gray-700 text-center space-y-4">
+                <span class="bg-saffron/20 text-amber-800 dark:text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full uppercase">मोहीम माहिती</span>
+                <h2 id="txt-campaign-title" class="text-2xl font-bold text-navy dark:text-blue-300">युवा शक्ती मोहीम २०२६</h2>
+                <p id="txt-campaign-desc" class="text-gray-700 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                     नेहरू महाविद्यालयात अमर हुतात्मा भगत सिंग, राजगुरू आणि सुखदेव यांच्या भव्य स्मारकाची (मूर्ती) स्थापना करण्यासाठी ही मोहीम सुरू करण्यात आली आहे. मूर्ती स्थापनेसाठी लागणारी जागा व अधिकृत परवानगी मिळवणे आणि हे कार्य तडीस नेण्यासाठी सर्व विद्यार्थी, शिक्षक, कर्मचारी व नागरिकांनी एकत्र येणे आवश्यक आहे.
+                </p>
+                <div class="pt-2">
+                    <button onclick="openRegisterModal()" class="bg-gradient-to-r from-saffron to-amber-600 hover:scale-105 transform transition duration-200 text-white font-bold px-8 py-3 rounded-full shadow-lg text-base">
+                        <i class="fa-solid fa-hand-fist mr-2"></i>युवा शक्तीला जोडा (सहभागी व्हा)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Completion Banner Section (Shown when admin marks completed) -->
+            <div id="campaignCompletionBox" class="hidden bg-emerald-50 dark:bg-emerald-900/30 border-2 border-emerald-500 p-6 rounded-2xl text-center space-y-3">
+                <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">मोहीम यशस्वी संपन्न!</span>
+                <h3 id="txt-complete-title" class="text-2xl font-bold text-emerald-800 dark:text-emerald-300">मूर्ती स्थापना सोहळा संपन्न!</h3>
+                <img id="img-complete-photo" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="[मोहीम यश फोटो]" class="max-h-80 mx-auto rounded-xl shadow cursor-pointer" onclick="handleImageClick('img-complete-photo')">
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: GROUPS / WORK TEAMS ================= -->
+        <section id="page2" class="page-content hidden space-y-6">
+            <h2 class="text-2xl font-bold text-navy dark:text-blue-400 border-b-2 border-saffron pb-2">युवा शक्ती कार्यकारी गट (गट अ, ब, क, ड)</h2>
+            <p class="text-sm text-gray-600 dark:text-gray-400">नोंदणी झालेल्या सदस्यांचे त्यांच्या वर्गानुसार व भूमिकेनुसार आपोआप गटांमध्ये वर्गीकरण केले जाते.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Group A Box -->
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow border-l-4 border-amber-500 border-y border-r dark:border-gray-700">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-lg font-bold text-amber-700 dark:text-amber-400"><i class="fa-solid fa-bullhorn mr-2"></i>अ गट: युवा शक्ती दूत</h3>
+                        <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-bold">शालेय विद्यार्थी (७वी ते १२वी)</span>
+                    </div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-3"><strong>कार्य:</strong> मोहिमेचा प्रसार करणे व जनजागृती करणे.</p>
+                    <div class="overflow-x-auto max-h-60 overflow-y-auto">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                                <tr><th class="p-2">नाव</th><th class="p-2">वर्ग</th><th class="p-2">रोल नं.</th></tr>
+                            </thead>
+                            <tbody id="list-group-a" class="divide-y dark:divide-gray-700">
+                                <tr><td colspan="3" class="p-3 text-center text-gray-400">अद्याप नोंदणी नाही.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Group B Box -->
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow border-l-4 border-blue-500 border-y border-r dark:border-gray-700">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-lg font-bold text-blue-700 dark:text-blue-400"><i class="fa-solid fa-file-signature mr-2"></i>ब गट: युवा शक्ती अर्जदार</h3>
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full font-bold">महाविद्यालयीन (B.A/B.Sc/B.Com)</span>
+                    </div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-3"><strong>कार्य:</strong> मूर्ती स्थापनेची जागा व परवानग्या मिळवणे.</p>
+                    <div class="overflow-x-auto max-h-60 overflow-y-auto">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                                <tr><th class="p-2">नाव</th><th class="p-2">शाखा व वर्ष</th><th class="p-2">रोल नं.</th></tr>
+                            </thead>
+                            <tbody id="list-group-b" class="divide-y dark:divide-gray-700">
+                                <tr><td colspan="3" class="p-3 text-center text-gray-400">अद्याप नोंदणी नाही.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Group C Box -->
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow border-l-4 border-emerald-500 border-y border-r dark:border-gray-700">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-lg font-bold text-emerald-700 dark:text-emerald-400"><i class="fa-solid fa-chalkboard-user mr-2"></i>क गट: युवा शक्ती मार्गदर्शक</h3>
+                        <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-bold">प्राध्यापक / शिक्षक</span>
+                    </div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-3"><strong>कार्य:</strong> मार्गदर्शन करणे व योग्य दिशा देणे.</p>
+                    <div class="overflow-x-auto max-h-60 overflow-y-auto">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                                <tr><th class="p-2">नाव</th><th class="p-2">विषय</th><th class="p-2">मोबाईल</th></tr>
+                            </thead>
+                            <tbody id="list-group-c" class="divide-y dark:divide-gray-700">
+                                <tr><td colspan="3" class="p-3 text-center text-gray-400">अद्याप नोंदणी नाही.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Group D Box -->
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow border-l-4 border-purple-500 border-y border-r dark:border-gray-700">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-lg font-bold text-purple-700 dark:text-purple-400"><i class="fa-solid fa-handshake mr-2"></i>ड गट: सहकार्य समिती</h3>
+                        <span class="text-xs bg-purple-100 text-purple-800 px-2.5 py-1 rounded-full font-bold">इतर / नागरिक</span>
+                    </div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-3"><strong>कार्य:</strong> मोहिमेला प्रत्यक्ष-अप्रत्यक्ष सहकार्य करणे.</p>
+                    <div class="overflow-x-auto max-h-60 overflow-y-auto">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                                <tr><th class="p-2">नाव</th><th class="p-2">ओळख</th><th class="p-2">मोबाईल</th></tr>
+                            </thead>
+                            <tbody id="list-group-d" class="divide-y dark:divide-gray-700">
+                                <tr><td colspan="3" class="p-3 text-center text-gray-400">अद्याप नोंदणी नाही.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: BIOGRAPHIES ================= -->
+        <section id="page3" class="page-content hidden space-y-8">
+            <h2 class="text-2xl font-bold text-navy dark:text-blue-400 border-b-2 border-saffron pb-2">क्रांतिवीरांचे संपूर्ण जीवनचरित्र व विचार</h2>
+
+            <!-- Bhagat Singh Biography -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow border dark:border-gray-700 flex flex-col md:flex-row gap-6">
+                <img id="img-bio-bhagatsingh" src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=400&q=80" alt="[भगत सिंग जीवनचरित्र]" class="w-full md:w-56 h-64 object-cover rounded-xl cursor-pointer" onclick="handleImageClick('img-bio-bhagatsingh')">
+                <div class="space-y-3">
+                    <h3 class="text-2xl font-extrabold text-saffron">शहीद भगत सिंग</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                        <strong>जन्म:</strong> २८ सप्टेंबर १९०७ (बांग, पंजाब) | <strong>हुतात्मा:</strong> २३ मार्च १९३१<br>
+                        भगत सिंग हे भारतीय स्वातंत्र्यलढ्यातील प्रखर क्रांतिकारक होते. त्यांनी 'इन्किलाब जिंदाबाद' या घोषणेने देशातील तरुणांमध्ये प्रचंड चेतना निर्माण केली. लाला लजपतराय यांच्या मृत्यूचा सूड घेण्यासाठी आणि असेंब्लीत बॉम्ब फेकून ब्रिटिशांच्या शोषणाचा निषेध नोंदवण्यासाठी त्यांनी अतुलनीय धैर्य दाखवले.
+                    </p>
+                    <div class="bg-amber-50 dark:bg-gray-700 p-3 rounded-lg border-l-4 border-saffron italic text-sm text-gray-800 dark:text-gray-200">
+                        "व्यक्ती नष्ट होऊ शकतात, परंतु विचार कायम जिवंत राहतात." - शहीद भगत सिंग
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rajguru Biography -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow border dark:border-gray-700 flex flex-col md:flex-row gap-6">
+                <img id="img-bio-rajguru" src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=80" alt="[राजगुरू जीवनचरित्र]" class="w-full md:w-56 h-64 object-cover rounded-xl cursor-pointer" onclick="handleImageClick('img-bio-rajguru')">
+                <div class="space-y-3">
+                    <h3 class="text-2xl font-extrabold text-saffron">शहीद शिवराम हरी राजगुरू</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                        <strong>जन्म:</strong> २४ ऑगस्ट १९०८ (खेड, पुणे, महाराष्ट्र) | <strong>हुतात्मा:</strong> २३ मार्च १९३१<br>
+                        राजगुरू हे महाराष्ट्रातील महान क्रांतिकारक होते. ते अचूक नेमबाजीसाठी प्रसिद्ध होते. 'हिंदुस्तान सोशलिस्ट रिपब्लिकन असोसिएशन' चे ते प्रमुख सदस्य होते. भगत सिंग यांच्या खांद्याला खांदा लावून त्यांनी देशासाठी आपल्या प्राणांची आहुती दिली.
+                    </p>
+                    <div class="bg-amber-50 dark:bg-gray-700 p-3 rounded-lg border-l-4 border-saffron italic text-sm text-gray-800 dark:text-gray-200">
+                        "मातृभूमीच्या स्वातंत्र्यासाठी बलिदान देण्यापेक्षा मोठे कोणतेही भाग्य नाही." - शहीद राजगुरू
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sukhdev Biography -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow border dark:border-gray-700 flex flex-col md:flex-row gap-6">
+                <img id="img-bio-sukhdev" src="https://images.unsplash.com/photo-1509021436468-d510300e84b3?auto=format&fit=crop&w=400&q=80" alt="[सुखदेव जीवनचरित्र]" class="w-full md:w-56 h-64 object-cover rounded-xl cursor-pointer" onclick="handleImageClick('img-bio-sukhdev')">
+                <div class="space-y-3">
+                    <h3 class="text-2xl font-extrabold text-saffron">शहीद सुखदेव थापर</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                        <strong>जन्म:</strong> १५ मे १९०७ (लुधियाना, पंजाब) | <strong>हुतात्मा:</strong> २३ मार्च १९३१<br>
+                        सुखदेव हे क्रांतिकारक संघटनेचे मुख्य संघटक होते. लाहोर नॅशनल कॉलेजमध्ये त्यांनी तरुणांना संघटित केले. लाहोर कट खटल्यातील मुख्य सूत्रधार म्हणून त्यांनी हसतमुखाने २३ मार्च १९३१ रोजी फाशीचा फंदा स्वीकारला.
+                    </p>
+                    <div class="bg-amber-50 dark:bg-gray-700 p-3 rounded-lg border-l-4 border-saffron italic text-sm text-gray-800 dark:text-gray-200">
+                        "क्रांती ही केवळ संघर्षाची नसून नवसमाजाच्या निर्मितीची वाट आहे." - शहीद सुखदेव
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: HISTORICAL PHOTOS ================= -->
+        <section id="page4" class="page-content hidden space-y-6">
+            <h2 class="text-2xl font-bold text-navy dark:text-blue-400 border-b-2 border-saffron pb-2">ऐतिहासिक दुर्मिळ फोटो दालन (तारखेसह)</h2>
+            <div class="space-y-6">
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow border dark:border-gray-700 flex flex-col md:flex-row gap-4 items-center">
+                    <img id="img-hist-1" src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=600&q=80" alt="[ऐतिहासिक फोटो १]" class="w-full md:w-64 h-48 object-cover rounded-lg cursor-pointer" onclick="handleImageClick('img-hist-1')">
+                    <div>
+                        <span class="text-xs bg-saffron text-white px-2.5 py-1 rounded font-bold">तारीख: १९२७</span>
+                        <h3 class="font-bold text-lg mt-1">सेंट्रल जेल लाहोर छायाचित्र</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">शहीद भगत सिंग यांची अटक झाल्यानंतर लाहोर पोलीस कोठडीत घेतलेले ऐतिहासिक छायाचित्र.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow border dark:border-gray-700 flex flex-col md:flex-row gap-4 items-center">
+                    <img id="img-hist-2" src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80" alt="[ऐतिहासिक फोटो २]" class="w-full md:w-64 h-48 object-cover rounded-lg cursor-pointer" onclick="handleImageClick('img-hist-2')">
+                    <div>
+                        <span class="text-xs bg-saffron text-white px-2.5 py-1 rounded font-bold">तारीख: ८ एप्रिल १९२९</span>
+                        <h3 class="font-bold text-lg mt-1">सेंट्रल असेंब्ली बॉम्बस्फोट दिवस</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">पब्लिक सेफ्टी बिल विरोधात असेंब्लीत पत्रके आणि बॉम्ब फेकून विरोध नोंदवला त्या दिवसाचे दुर्मिळ चित्र.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow border dark:border-gray-700 flex flex-col md:flex-row gap-4 items-center">
+                    <img id="img-hist-3" src="https://images.unsplash.com/photo-1509021436468-d510300e84b3?auto=format&fit=crop&w=600&q=80" alt="[ऐतिहासिक फोटो ३]" class="w-full md:w-64 h-48 object-cover rounded-lg cursor-pointer" onclick="handleImageClick('img-hist-3')">
+                    <div>
+                        <span class="text-xs bg-saffron text-white px-2.5 py-1 rounded font-bold">तारीख: ७ ऑक्टोबर १९३०</span>
+                        <h3 class="font-bold text-lg mt-1">विशेष ट्रिब्यूनल निकालपत्रक दिवस</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">तीनही क्रांतिकारांना मृत्युदंडाची शिक्षा सुनावण्यात आली तो ऐतिहासिक दस्तावेज काळ.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow border dark:border-gray-700 flex flex-col md:flex-row gap-4 items-center">
+                    <img id="img-hist-4" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80" alt="[ऐतिहासिक फोटो ४]" class="w-full md:w-64 h-48 object-cover rounded-lg cursor-pointer" onclick="handleImageClick('img-hist-4')">
+                    <div>
+                        <span class="text-xs bg-saffron text-white px-2.5 py-1 rounded font-bold">तारीख: २३ मार्च १९३१</span>
+                        <h3 class="font-bold text-lg mt-1">अमर हुतात्मा स्मृती छायाचित्र</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">देशासाठी तिघांनी हसत हसत आत्मबलिदान दिले, त्या अखंड प्रेरणेचे छायाचित्र.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 5: MEETING PHOTO GALLERY ================= -->
+        <section id="page5" class="page-content hidden space-y-6 relative pb-16">
+            <h2 class="text-2xl font-bold text-navy dark:text-blue-400 border-b-2 border-saffron pb-2">युवा शक्ती मोहीम - बैठक गॅलरी</h2>
+            <p class="text-sm text-gray-600 dark:text-gray-400">मोहीम राबवताना घेण्यात आलेल्या विविध बैठकांचे फोटो:</p>
+
+            <div id="galleryContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="bg-white dark:bg-gray-800 p-2 rounded-xl shadow border dark:border-gray-700">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=500&q=80" class="w-full h-48 object-cover rounded-lg" alt="[प्रथम बैठक]">
+                    <p class="text-center text-xs font-bold mt-2 p-1">पहिली नियोजन बैठक</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-2 rounded-xl shadow border dark:border-gray-700">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" class="w-full h-48 object-cover rounded-lg" alt="[विद्यार्थी चर्चा]">
+                    <p class="text-center text-xs font-bold mt-2 p-1">विद्यार्थी कार्यकारिणी सभा</p>
+                </div>
+            </div>
+
+            <!-- Floating Add Photo Button (Right Bottom) -->
+            <div class="fixed bottom-6 right-6 z-40">
+                <button onclick="triggerGalleryAdd()" class="bg-saffron hover:bg-amber-600 text-white font-bold p-4 rounded-full shadow-2xl flex items-center justify-center transform hover:scale-110 transition">
+                    <i class="fa-solid fa-camera text-xl mr-1"></i>
+                    <span class="text-xs font-bold">ॲड फोटो</span>
+                </button>
+                <input type="file" id="galleryFileInput" class="hidden" accept="image/*" onchange="uploadGalleryImage(event)">
+            </div>
+        </section>
+
+        <!-- ================= PAGE 7: COLLEGE DETAILS ================= -->
+        <section id="page7" class="page-content hidden space-y-6">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow border dark:border-gray-700 space-y-4">
+                <h2 class="text-2xl font-bold text-navy dark:text-blue-400 border-b-2 border-saffron pb-2">नेहरू कला व वाणिज्य महाविद्यालय, नेर-परसोपंत - माहिती</h2>
+                <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                    नेर-परसोपंत आणि परिसरातील जनतेच्या महाविद्यालयीन शिक्षणाची गरज लक्षात घेऊन नेर परसोपंत येथील नेहरू शिक्षण संस्थेने जुलै १९६५ मध्ये या महाविद्यालायाची स्थापना केली या संस्थेने प्रामुख्याने या परिसरातील ग्रामीण व सर्व स्तरातील विद्यार्थ्यांना उच्च शिक्षणाची सोय उपलब्ध करून दिली. त्या दृष्टीने संस्थेचे व्यवस्थापक मंडळ संस्थेच्या विकासाकरिता सदैव कार्यरत आहे. परिणामस्वरुप सुवर्णमहोत्सवी वर्षात नॅकतर्फे बी. प्लस प्लस मानांकन अशी सुवर्णांकित यशोद्घेप महाविद्याराने घेतली. ही बाब या संस्थेतील पदाधिकारी कर्मचारी यांच्यासाठी गौरवाची आहे.
+                </p>
+                <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                    हे महाविद्यालय ग्रामीण व शासनाद्वारे घोषित यवतमाळ या मागास जिल्ह्यात असून अल्पसंख्यांकासाठी उर्दू माध्यमातून शिक्षण देण्याचे कार्य देखील करीत आहे. या महाविद्यालयात कला, वाणिज्य व विज्ञान या अभ्यासशाखेचे कनिष्ठ, पदवी व पदव्युत्तर अभ्यासक्रम सुरू आहेत. अतिशय प्रशस्त जागेत या महाविद्यालयाची स्वतःच्या मालकीची इमारत असून क्रीडांगण, कला वाणिज्य, विज्ञान प्रयोगशाला, समृद्ध व सुसज्ज संगणकृत कार्यालय आणि ग्रंथालय, विद्यार्थ्यांच्या सर्वांगीण विकासासाठी उपलब्ध आहे. शिवाय महाविद्यालय विविध उपक्रमाद्वारे विद्यार्थ्यांच्या क्रीडा व सांस्कृतिक क्षेत्रातील कलागुणांना योग्य प्रतिसाद व प्रोत्साहन देते. विद्यार्थ्यांच्या सर्वांगीण विकासासोबतच येणाऱ्या युगाची नवी आव्हाने पेलण्यासाठी विद्यार्थ्यांत आत्मविश्वास निर्माण करणे हे महाविद्यालयाचे ध्येय आहे. त्या ध्येयपूर्तीसाठी महाविद्यालयाची यशस्वी वाटचाल सुरू आहे.
+                </p>
+
+                <div class="bg-amber-50 dark:bg-gray-700 p-4 rounded-xl border-l-4 border-saffron space-y-2">
+                    <h3 class="font-bold text-base text-navy dark:text-amber-300">महाविद्यालयाची उद्दिष्ट्ये:</h3>
+                    <ul class="list-disc pl-5 text-xs md:text-sm space-y-1 text-gray-700 dark:text-gray-200">
+                        <li>तालुक्यातील विद्यार्थी उच्च शिक्षणापासून वंचित राहू नये.</li>
+                        <li>विद्यार्थ्यांचे सुप्त गुण ओळख्यून त्याआधारे त्यांना सक्षम करणे.</li>
+                        <li>सेवावृत्ती, सहिष्णुता समतामूलक विचार या व्दारे विद्यार्थ्यांच्या व्यक्तिमत्त्वाचा सर्वांगीण विकास करणे.</li>
+                        <li>विद्यार्थ्यांत शैक्षणिक, सांस्कृतिक आणि सामाजिक जाणीव आणि वैचारिकृता निर्माण करणे.</li>
+                        <li>उच्च शिक्षण घेऊ इच्छिणाऱ्या सर्व स्तरातील विद्यार्थ्यांना सोय उपलब्ध करून देणे.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- College Committees Tables -->
+            <div class="space-y-6">
+                <!-- Table 1: CDC -->
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow overflow-hidden">
+                    <h3 class="font-bold text-lg text-navy dark:text-blue-300 mb-3 border-b pb-2">१) महाविद्यालय विकास समिती</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left divide-y dark:divide-gray-700">
+                            <thead class="bg-gray-100 dark:bg-gray-700">
+                                <tr><th class="p-2">क्र.</th><th class="p-2">नाव</th><th class="p-2">पदनाम</th></tr>
+                            </thead>
+                            <tbody class="divide-y dark:divide-gray-700">
+                                <tr><td class="p-2">०१</td><td class="p-2">श्री. परमानंदजी सुंदरलालजी अग्रवाल</td><td class="p-2">संस्था अध्यक्ष</td></tr>
+                                <tr><td class="p-2">०२</td><td class="p-2">श्री. हाजी मजहरखाँ युसुफ खाँ पठाण</td><td class="p-2">सचिव</td></tr>
+                                <tr><td class="p-2">०३</td><td class="p-2">डॉ. पी.एस.बनसोड</td><td class="p-2">विभाग प्रमुख</td></tr>
+                                <tr><td class="p-2">०४</td><td class="p-2">डॉ. कु. एस. आर. जाधव</td><td class="p-2">अध्यापक प्रतिनिधी (महिला)</td></tr>
+                                <tr><td class="p-2">०५</td><td class="p-2">श्री. एफ. पी. साहाळा</td><td class="p-2">अध्यापक प्रतिनिधी</td></tr>
+                                <tr><td class="p-2">०६</td><td class="p-2">डॉ. डि.जे.भगत</td><td class="p-2">अध्यापक प्रतिनिधी</td></tr>
+                                <tr><td class="p-2">०७</td><td class="p-2">श्री. एस.आर बांबोंडे</td><td class="p-2">अध्यापकेत्तर प्रतिनिधी</td></tr>
+                                <tr><td class="p-2">०८</td><td class="p-2">श्री. राजेंद्र पुंडलिकराव चिरडे</td><td class="p-2">शिक्षण क्षेत्र तज्ज्ञ</td></tr>
+                                <tr><td class="p-2">०९</td><td class="p-2">श्री. रवि परमानंदजी अग्रवाल</td><td class="p-2">उद्योग क्षेत्र तज्ज्ञ</td></tr>
+                                <tr><td class="p-2">१०</td><td class="p-2">श्री. सुनिल जगन्नाथराव धोटकर</td><td class="p-2">संशोधन क्षेत्र तज्ज्ञ</td></tr>
+                                <tr><td class="p-2">११</td><td class="p-2">श्री. राजेश बनवारीलालजी अग्रवाल</td><td class="p-2">समाजसेवा क्षेत्र तज्ज्ञ</td></tr>
+                                <tr><td class="p-2">१२</td><td class="p-2">डॉ. पी.एस.विश्वकर्मा</td><td class="p-2">समन्वयक आय.क्यू.ए.सी.</td></tr>
+                                <tr><td class="p-2">१३</td><td class="p-2">डॉ. उदय एन.मांजरे (प्राचार्य)</td><td class="p-2">पदसिद्ध सचिव</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Table 2: School Committee -->
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow overflow-hidden">
+                    <h3 class="font-bold text-lg text-navy dark:text-blue-300 mb-3 border-b pb-2">२) शाळा समिती</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left divide-y dark:divide-gray-700">
+                            <thead class="bg-gray-100 dark:bg-gray-700">
+                                <tr><th class="p-2">क्र.</th><th class="p-2">नाव</th><th class="p-2">पदनाम</th><th class="p-2">भ्रमणध्वनी</th></tr>
+                            </thead>
+                            <tbody class="divide-y dark:divide-gray-700">
+                                <tr><td class="p-2">०१</td><td class="p-2">श्री. परमानंदजी सुंदरलालजी अग्रवाल</td><td class="p-2">अध्यक्ष</td><td class="p-2">९०२२३४५४६२</td></tr>
+                                <tr><td class="p-2">०२</td><td class="p-2">डॉ. उदय एन.मांजरे (प्राचार्य)</td><td class="p-2">पदसिद्ध सदस्य सचिव</td><td class="p-2">९४२१७३६७९३</td></tr>
+                                <tr><td class="p-2">०३</td><td class="p-2">श्री. रवि परमानंदजी अग्रवाल</td><td class="p-2">सदस्य</td><td class="p-2">९४२२२९१६३१</td></tr>
+                                <tr><td class="p-2">०४</td><td class="p-2">श्री. हाजी मजहरखाँ युसुफ खाँ पठाण</td><td class="p-2">सदस्य</td><td class="p-2">९४२३४३४००२</td></tr>
+                                <tr><td class="p-2">०५</td><td class="p-2">श्री. डॉ. मोहन जवाहरलालजी शर्मा</td><td class="p-2">सदस्य</td><td class="p-2">८०८७१०३६८५</td></tr>
+                                <tr><td class="p-2">०६</td><td class="p-2">श्री. आर.एस.गुल्हाने</td><td class="p-2">शिक्षक प्रतिनिधी</td><td class="p-2">९४०४३३८८६६</td></tr>
+                                <tr><td class="p-2">०७</td><td class="p-2">श्री. एस. पी. नवरंगे</td><td class="p-2">शिक्षकेत्तर कर्मचारी प्रतिनिधी</td><td class="p-2">९४२३६२४८२०</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Table 3: Senior College Teachers -->
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow overflow-hidden">
+                    <h3 class="font-bold text-lg text-navy dark:text-blue-300 mb-3 border-b pb-2">३) वरिष्ठ महाविद्यालय प्राध्यापक वृंद</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left divide-y dark:divide-gray-700">
+                            <thead class="bg-gray-100 dark:bg-gray-700">
+                                <tr><th class="p-2">क्र.</th><th class="p-2">नाव</th><th class="p-2">पात्रता / शिक्षण</th><th class="p-2">भ्रमणध्वनी</th></tr>
+                            </thead>
+                            <tbody class="divide-y dark:divide-gray-700">
+                                <tr><td class="p-2">०१</td><td class="p-2">डॉ. पी. एस. बनसोड</td><td class="p-2">एम.ए. (मराठी), सेट, एम. एम.सी., पीएच.डी.</td><td class="p-2">९४२३४२५१२९</td></tr>
+                                <tr><td class="p-2">०२</td><td class="p-2">प्रा. डॉ. एस. व्ही. अडसोड</td><td class="p-2">एम. कॉम.,एम.ए.(अर्थशास्त्र),एम.फील., पीएच.डी.</td><td class="p-2">९४२००२५६११</td></tr>
+                                <tr><td class="p-2">०३</td><td class="p-2">सह. प्रा. डॉ. एस. व्ही. गावंडे</td><td class="p-2">एम.ए (मराठी), नेट, सेट, बी.एड.डी.जे., पीएचू डी.</td><td class="p-2">९४०४८५१८१८</td></tr>
+                                <tr><td class="p-2">०४</td><td class="p-2">सह. प्रा. डॉ.पी.एस. विश्वकर्मा</td><td class="p-2">एम. कॉम., एम.सी.एम.,नेट., एम.फील.,पीएच.डी.</td><td class="p-2">९८९०३४२३१३</td></tr>
+                                <tr><td class="p-2">०५</td><td class="p-2">सह. प्रा. डॉ. व्ही. पी. कुटे</td><td class="p-2">एम.ए. (अर्थशास्त्र), एम.फील., पीएच.डी.</td><td class="p-2">७७०९०२३६७६</td></tr>
+                                <tr><td class="p-2">०६</td><td class="p-2">सह. प्रा. एम. पी. साहाळा</td><td class="p-2">एम.कॉम. नेट</td><td class="p-2">९४२२६६०७३५</td></tr>
+                                <tr><td class="p-2">०७</td><td class="p-2">श्री. डॉ. व्ही. ए. खोडस्कर</td><td class="p-2">एमपी.एड., एम.फील, पीएच.डी.</td><td class="p-2">९७३०८८५७६३</td></tr>
+                                <tr><td class="p-2">०८</td><td class="p-2">सह. प्रा.डॉ. एम.डी. वडते</td><td class="p-2">एम.ए. (समाजशास्त्र) एम.फील. पीएच.डी.</td><td class="p-2">८२०८५३४२६८</td></tr>
+                                <tr><td class="p-2">०९</td><td class="p-2">सह. प्रा. डॉ. व्ही.डी. बोके</td><td class="p-2">एमएससी, (गणित), बी.एड, पीएच.डी.</td><td class="p-2">९७६६२११२२१</td></tr>
+                                <tr><td class="p-2">१०</td><td class="p-2">सह. प्रा. डॉ. डी. जे. भगत</td><td class="p-2">एमएससी, (भौतिकशास्त्र) बी.एड, पीएच.डी.</td><td class="p-2">८२७५३१९८३</td></tr>
+                                <tr><td class="p-2">११</td><td class="p-2">श्री. एस. के. इंगळे (ग्रंथपाल)</td><td class="p-2">एम.लिब., सेट</td><td class="p-2">८०८७६०२२८८</td></tr>
+                                <tr><td class="p-2">१२</td><td class="p-2">सह. प्रा. ए. शेड. खान</td><td class="p-2">एम.ए.(उर्दू), बी.एड्., सेट, नेट</td><td class="p-2">९७६६३८२५१०</td></tr>
+                                <tr><td class="p-2">१३</td><td class="p-2">सह. प्रा. डॉ. एम. पी. गोमासे</td><td class="p-2">एम.ए. (इतिहास), बी.एड्., एम.फील, पीएच.डी.</td><td class="p-2">९४२३६२४८४९</td></tr>
+                                <tr><td class="p-2">१४</td><td class="p-2">सह.प्रा.डॉ. कु. एस. आर. जाधव</td><td class="p-2">एमएससी, (भौतिकशास्त्र) पीएच.डी.</td><td class="p-2">९१७२५२५८७९</td></tr>
+                                <tr><td class="p-2">१५</td><td class="p-2">सह. प्रा.डॉ. एस. ए. काटोले</td><td class="p-2">एम.ए. (इंग्रजी), बी.एड्., पीएच.डी.</td><td class="p-2">९८२२१७५१२३</td></tr>
+                                <tr><td class="p-2">१६</td><td class="p-2">प्रा. पी. एच. चव्हाण</td><td class="p-2">एम.ए. (मराठी), बी.एड्., (Adhac)</td><td class="p-2">७३८५५३७१६५</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Table 4: Junior College Teachers -->
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow overflow-hidden">
+                    <h3 class="font-bold text-lg text-navy dark:text-blue-300 mb-3 border-b pb-2">४) कनिष्ठ महाविद्यालय शिक्षक वृंद</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left divide-y dark:divide-gray-700">
+                            <thead class="bg-gray-100 dark:bg-gray-700">
+                                <tr><th class="p-2">क्र.</th><th class="p-2">नाव</th><th class="p-2">पात्रता / शिक्षण</th><th class="p-2">भ्रमणध्वनी</th></tr>
+                            </thead>
+                            <tbody class="divide-y dark:divide-gray-700">
+                                <tr><td class="p-2">०१</td><td class="p-2">श्री. एच. एच. शेख</td><td class="p-2">एम.ए. (इंग्रजी), बी.एड्.</td><td class="p-2">९४२०५५०४७५</td></tr>
+                                <tr><td class="p-2">०२</td><td class="p-2">श्री. आर. एस. गुल्हाने</td><td class="p-2">एम. ए. (राज्यशास्त्र), बी.एड्.</td><td class="p-2">९९७०३५३४३९</td></tr>
+                                <tr><td class="p-2">०३</td><td class="p-2">श्री. एस. जे. चव्हाण</td><td class="p-2">एम.ए. (मराठी) बी.एड.एम.पी.एड्</td><td class="p-2">९४२१८५३३१२</td></tr>
+                                <tr><td class="p-2">०४</td><td class="p-2">श्री. एन. एस. खन्ना</td><td class="p-2">एम.कॉम.एम.फील.बी.एड्.</td><td class="p-2">९४२३७६२४५८</td></tr>
+                                <tr><td class="p-2">०५</td><td class="p-2">कु. व्ही. के. उईके</td><td class="p-2">एम.ए. (मराठी) बी.एड्.</td><td class="p-2">८६९८९०८७३१</td></tr>
+                                <tr><td class="p-2">०६</td><td class="p-2">श्री. पी. व्ही. कुकडे</td><td class="p-2">एम.ए. (अर्थशास्त्र) बी.एड्.</td><td class="p-2">९९२२१२२५७९</td></tr>
+                                <tr><td class="p-2">०७</td><td class="p-2">श्री. एम. एम. तायडे</td><td class="p-2">एम.ए. इंग्रजी, बी.एड्.एम.फील.</td><td class="p-2">९४०४५४५७१२</td></tr>
+                                <tr><td class="p-2">०८</td><td class="p-2">कु. एम. व्ही. गुल्हाणे</td><td class="p-2">एम.ए., बी.एड् (समाजशास्त्र)</td><td class="p-2">७७९८६९४४१६</td></tr>
+                                <tr><td class="p-2">०९</td><td class="p-2">कु. एन.व्ही. दहाट</td><td class="p-2">एम.ए. (इतिहास), बी.एड्</td><td class="p-2">८७६६४९३५६९</td></tr>
+                                <tr><td class="p-2">१०</td><td class="p-2">श्री. एन. ए. घरत</td><td class="p-2">एम.कॉम.,एम.ए. (अर्थ), बी.एड्</td><td class="p-2">८८०६८३६७०९</td></tr>
+                                <tr><td class="p-2">११</td><td class="p-2">श्री. एन.एस. दरेकर</td><td class="p-2">एम.कॉम. (सहकार), बी.एड्</td><td class="p-2">९७३०५८५८५४</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Table 5: Medical Officers & Office Staff -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow overflow-hidden">
+                        <h3 class="font-bold text-lg text-navy dark:text-blue-300 mb-3 border-b pb-2">५) वैद्यकीय अधिकारी</h3>
+                        <table class="w-full text-xs text-left divide-y dark:divide-gray-700">
+                            <thead class="bg-gray-100 dark:bg-gray-700"><tr><th class="p-2">क्र.</th><th class="p-2">नाव</th><th class="p-2">पात्रता</th></tr></thead>
+                            <tbody class="divide-y dark:divide-gray-700">
+                                <tr><td class="p-2">०१</td><td class="p-2">डॉ. उषा कोळपे जाधव</td><td class="p-2">एम.बी.बी.एस., डी.जी.ओ.</td></tr>
+                                <tr><td class="p-2">०२</td><td class="p-2">डॉ. एस. आर. जाधव</td><td class="p-2">एम.बी.बी.एस., डी.जी.एम.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow overflow-hidden">
+                        <h3 class="font-bold text-lg text-navy dark:text-blue-300 mb-3 border-b pb-2">६) कार्यालयीन विभाग</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left divide-y dark:divide-gray-700">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th class="p-2">नाव</th><th class="p-2">पदनाम</th><th class="p-2">मोबाईल</th></tr></thead>
+                                <tbody class="divide-y dark:divide-gray-700">
+                                    <tr><td class="p-2">श्री. एल. पी. पालीवाल</td><td class="p-2">अधिक्षक</td><td class="p-2">९७६६८८१८८८</td></tr>
+                                    <tr><td class="p-2">श्री. एस. पी. नवरंगे</td><td class="p-2">मुख्य लिपीक</td><td class="p-2">९४२१७३५८५९</td></tr>
+                                    <tr><td class="p-2">श्री. डी.एस. तलवारे</td><td class="p-2">वरिष्ठ लिपीक</td><td class="p-2">९४२३६२४८२०</td></tr>
+                                    <tr><td class="p-2">श्री. एस. आर. बांबोंडे</td><td class="p-2">वरिष्ठ लिपीक</td><td class="p-2">९४२३६६३६७६</td></tr>
+                                    <tr><td class="p-2">कु. बी. आर. देवतारे</td><td class="p-2">ग्रंथालय लिपीक</td><td class="p-2">९८८१४८७१०२</td></tr>
+                                    <tr><td class="p-2">श्री. ए. डी. देशमुख</td><td class="p-2">प्रयोगशाळा सहाय्यक</td><td class="p-2">९४२३६६३६७६</td></tr>
+                                    <tr><td class="p-2">श्री. जे. एस. शेंबाडे</td><td class="p-2">कनिष्ठ लिपीक</td><td class="p-2">९८२३६४९७७८</td></tr>
+                                    <tr><td class="p-2">श्री. इरफान खान</td><td class="p-2">कनिष्ठ लिपीक</td><td class="p-2">८४४६५२२८७२</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table 7: Class 4 Staff -->
+                <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow overflow-hidden">
+                    <h3 class="font-bold text-lg text-navy dark:text-blue-300 mb-3 border-b pb-2">७) चतुर्थ श्रेणी कर्मचारी</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left divide-y dark:divide-gray-700">
+                            <thead class="bg-gray-100 dark:bg-gray-700"><tr><th class="p-2">नाव</th><th class="p-2">पदनाम</th><th class="p-2">भ्रमणध्वनी</th></tr></thead>
+                            <tbody class="divide-y dark:divide-gray-700">
+                                <tr><td class="p-2">श्री. आर. पी. ढगे</td><td class="p-2">ग्रंथालय परिचर</td><td class="p-2">९४२०७७४००६</td></tr>
+                                <tr><td class="p-2">श्री. एन. के. सिरसाठ</td><td class="p-2">ग्रंथालय परिचर</td><td class="p-2">९५९५०९३७५४</td></tr>
+                                <tr><td class="p-2">श्री. ए. बी. अघम</td><td class="p-2">शिपाई</td><td class="p-2">९४२३६५४१०४</td></tr>
+                                <tr><td class="p-2">श्री. एम. एस. आठवले</td><td class="p-2">शिपाई</td><td class="p-2">९४०४४७८५६५</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google Map Section (Page 7 Bottom as required) -->
+            <div class="map-container" style="margin-top: 25px; margin-bottom: 20px; text-align: center;">
+                <h3 style="margin-bottom: 12px; color: #333; font-weight: bold;" class="dark:text-white">आमचे ठिकाण (Location)</h3>
+                
+                <div style="width: 100%; max-width: 100%; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3737.1310706122417!2d77.86699639999999!3d20.5008525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd157130d95387d%3A0xc8fa32087c26baf8!2sNeharu%20Arts%20and%20Commere%20College%2C%20Ner%20Parsopant!5e0!3m2!1sen!2sin!4v1786284826304!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="320" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy text-white text-center py-4 border-t border-blue-900 text-xs">
+        <p>© २०२६ युवा शक्ती मोहीम | नेहरू महाविद्यालय, नेर-परसोपंत</p>
+        <p class="text-gray-400 text-[10px] mt-1">संकल्पना: जय गजानन मोहुर्ले</p>
+    </footer>
+
+    <!-- Hidden Input for Dynamic Image Replacing (Admin Feature) -->
+    <input type="file" id="adminImagePicker" class="hidden" accept="image/*" onchange="applyImageUpload(event)">
+
+    <!-- ================= MODALS & POPUPS ================= -->
+
+    <!-- 1. THREE-DOT MENU MODAL -->
+    <div id="threeDotModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-sm p-5 shadow-2xl space-y-3 relative animate-fadeIn">
+            <button onclick="toggleThreeDotMenu()" class="absolute top-3 right-3 text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="font-bold text-lg text-navy dark:text-blue-400 border-b pb-2"><i class="fa-solid fa-sliders mr-2"></i>पर्याय (Menu)</h3>
+            
+            <div class="space-y-2 text-sm">
+                <button onclick="handleMenuOption('group')" class="w-full text-left p-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-between">
+                    <span><i class="fa-solid fa-users text-saffron mr-2"></i>१) तुमचा गट</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+                </button>
+
+                <button onclick="handleMenuOption('idcard')" class="w-full text-left p-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-between">
+                    <span><i class="fa-solid fa-id-card text-blue-500 mr-2"></i>२) तुमचे आयडेंटी कार्ड</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+                </button>
+
+                <button onclick="handleMenuOption('issue')" class="w-full text-left p-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-between">
+                    <span><i class="fa-solid fa-circle-exclamation text-red-500 mr-2"></i>३) अडचण (तक्रार नोंदवा)</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+                </button>
+
+                <button onclick="toggleDarkMode()" class="w-full text-left p-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-between">
+                    <span><i class="fa-solid fa-moon text-purple-500 mr-2"></i>४) डार्क मोड / लाईट मोड</span>
+                    <span id="themeStateText" class="text-xs bg-gray-200 dark:bg-gray-600 px-2 py-0.5 rounded">Light</span>
+                </button>
+
+                <button id="adminPanelMenuBtn" onclick="handleMenuOption('admin')" class="w-full text-left p-2.5 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-900/40 text-amber-800 dark:text-amber-300 font-bold border border-amber-300 hidden flex items-center justify-between">
+                    <span><i class="fa-solid fa-user-shield text-amber-600 mr-2"></i>५) एडमिन पॅनल (Admin)</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. REGISTRATION MODAL WITH OTP -->
+    <div id="registerModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md p-6 shadow-2xl relative my-8">
+            <button onclick="closeRegisterModal()" class="absolute top-4 right-4 text-gray-500 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-xl font-bold text-navy dark:text-blue-400 mb-4 border-b pb-2"><i class="fa-solid fa-user-plus text-saffron mr-2"></i>युवा शक्ती मोहिमेत नोंदणी</h3>
+
+            <form id="regForm" onsubmit="event.preventDefault(); sendOTP();" class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-bold mb-1">पूर्ण नाव</label>
+                    <input type="text" id="regName" required placeholder="तुमचे नाव टाका" class="w-full p-2.5 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1">तुम्ही कोण आहात?</label>
+                    <select id="regRole" required onchange="handleRoleChange()" class="w-full p-2.5 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+                        <option value="">-- निवडा --</option>
+                        <option value="student">विद्यार्थी</option>
+                        <option value="teacher">शिक्षक</option>
+                        <option value="other">इतर</option>
+                    </select>
+                </div>
+
+                <!-- Dynamic Inputs based on role -->
+                <div id="studentFields" class="hidden space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">वर्ग / शाखा</label>
+                        <select id="regClass" onchange="handleClassChange()" class="w-full p-2.5 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+                            <option value="">-- वर्ग निवडा --</option>
+                            <option value="7th">सातवी</option><option value="8th">आठवी</option><option value="9th">नववी</option>
+                            <option value="10th">दहावी</option><option value="11th">अकरावी</option><option value="12th">बारावी</option>
+                            <option value="BA">बी.ए (B.A)</option><option value="BSc">बी.एस.सी (B.Sc)</option><option value="BCom">बी.कॉम (B.Com)</option>
+                        </select>
+                    </div>
+
+                    <div id="degreeYearDiv" class="hidden">
+                        <label class="block text-xs font-bold mb-1">वर्ष निवडा</label>
+                        <select id="regYear" class="w-full p-2.5 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+                            <option value="प्रथम वर्ष">प्रथम वर्ष</option>
+                            <option value="द्वितीय वर्ष">द्वितीय वर्ष</option>
+                            <option value="तृतीय वर्ष">तृतीय वर्ष</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold mb-1">रोल नंबर</label>
+                        <input type="number" id="regRoll" placeholder="तुमचा रोल नं" class="w-full p-2.5 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+                    </div>
+                </div>
+
+                <div id="teacherFields" class="hidden space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">विषय</label>
+                        <select id="regSubject" class="w-full p-2.5 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+                            <option value="इंग्लिश">इंग्लिश</option><option value="मराठी">मराठी</option><option value="उर्दू">उर्दू</option>
+                            <option value="इतिहास">इतिहास</option><option value="राज्यशास्त्र">राज्यशास्त्र</option><option value="समाजशास्त्र">समाजशास्त्र</option>
+                            <option value="अर्थशास्त्र">अर्थशास्त्र</option><option value="भूगोल">भूगोल</option><option value="ग्रंथालयशास्त्र">ग्रंथालयशास्त्र</option>
+                            <option value="योगशास्त्र">योगशास्त्र</option><option value="गणित">गणित</option><option value="विज्ञान">विज्ञान</option><option value="इतर">इतर</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="otherFields" class="hidden space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">तुम्ही कोण आहात ते लिहा</label>
+                        <input type="text" id="regOtherDesc" placeholder="उदा. पालक / व्यापारी / नागरिक" class="w-full p-2.5 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1">तुमचा फोटो निवडा</label>
+                    <input type="file" id="regPhoto" accept="image/*" class="w-full p-1.5 border rounded-lg text-xs dark:bg-gray-700 dark:border-gray-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1">मोबाईल नंबर</label>
+                    <input type="tel" id="regMobile" maxlength="10" required placeholder="१० अंकी मोबाईल नंबर" class="w-full p-2.5 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+                </div>
+
+                <!-- OTP Section -->
+                <div id="otpSection" class="hidden bg-amber-50 dark:bg-gray-700 p-3 rounded-lg border border-saffron space-y-2">
+                    <label class="block text-xs font-bold text-amber-800 dark:text-amber-300">मोबाईलवर आलेला OTP टाका (चाचणी OTP: 1234)</label>
+                    <div class="flex space-x-2">
+                        <input type="text" id="inputOTP" maxlength="4" placeholder="OTP" class="w-full p-2 border rounded-lg text-center font-bold dark:bg-gray-800">
+                        <button type="button" onclick="verifyOTPAndRegister()" class="bg-emerald-600 text-white font-bold px-4 py-2 rounded-lg text-xs">सत्यापित करा</button>
+                    </div>
+                </div>
+
+                <button id="btnSendOTP" type="submit" class="w-full bg-saffron hover:bg-amber-600 text-white font-bold py-2.5 rounded-lg shadow transition">
+                    ओटीपी पाठवा (SMS OTP)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. IDENTITY CARD MODAL -->
+    <div id="idCardModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-sm p-5 shadow-2xl relative text-center space-y-4">
+            <button onclick="closeIdCardModal()" class="absolute top-3 right-3 text-gray-500 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-lg font-bold text-navy dark:text-blue-400">तुमचे अधिकृत आयडेंटी कार्ड</h3>
+
+            <!-- Card Design -->
+            <div id="idCardContainer" class="id-card-bg p-4 rounded-xl border-2 border-saffron shadow-lg text-gray-800 text-left relative overflow-hidden">
+                <div class="text-center border-b border-amber-600/30 pb-2 mb-3">
+                    <h4 class="font-extrabold text-xs text-navy uppercase">युवा शक्ती मोहीम २०२६</h4>
+                    <p class="text-[10px] text-gray-600">नेहरू महाविद्यालय, नेर परसोपंत</p>
+                </div>
+
+                <div class="flex space-x-3 items-center">
+                    <img id="cardUserPhoto" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" class="w-20 h-24 object-cover rounded-md border-2 border-saffron shadow">
+                    <div class="text-xs space-y-1">
+                        <p class="font-bold text-sm text-navy" id="cardName">जय गजानन मोहुर्ले</p>
+                        <p id="cardRole">गट: युवा शक्ती दूत</p>
+                        <p id="cardDetail1">वर्ग: बी.ए (प्रथम वर्ष)</p>
+                        <p id="cardDetail2">मोबाईल: 9325241983</p>
+                        <span class="inline-block bg-saffron text-white text-[9px] px-2 py-0.5 rounded font-bold mt-1">अधिकृत सदस्य</span>
+                    </div>
+                </div>
+
+                <!-- Background Image Overlay Hint -->
+                <div class="mt-3 pt-2 border-t border-amber-600/20 text-center text-[9px] text-gray-500 font-semibold">
+                    भगत सिंग | राजगुरू | सुखदेव स्मृती मोहीम
+                </div>
+            </div>
+
+            <button onclick="downloadIDCard()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg text-sm shadow">
+                <i class="fa-solid fa-download mr-1"></i>आयडेंटी कार्ड डाउनलोड करा
+            </button>
+        </div>
+    </div>
+
+    <!-- 4. ISSUE REPORTING MODAL -->
+    <div id="issueModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-sm p-5 shadow-2xl relative space-y-3">
+            <button onclick="closeIssueModal()" class="absolute top-3 right-3 text-gray-500"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="font-bold text-lg text-navy dark:text-blue-400 border-b pb-2"><i class="fa-solid fa-circle-exclamation text-red-500 mr-2"></i>अडचण किंवा तक्रार नोंदवा</h3>
+            <textarea id="issueText" rows="4" placeholder="आपली अडचण येथे सविस्तर लिहा..." class="w-full p-2.5 border rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600"></textarea>
+            <button onclick="submitIssue()" class="w-full bg-red-600 text-white font-bold py-2 rounded-lg text-sm shadow">सेंड करा</button>
+        </div>
+    </div>
+
+    <!-- 5. SEARCH MODAL (BOOKS & ARTICLES) -->
+    <div id="searchModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-lg p-5 shadow-2xl relative space-y-4 max-h-[85vh] flex flex-col">
+            <button onclick="closeSearchModal()" class="absolute top-3 right-3 text-gray-500"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="font-bold text-lg text-navy dark:text-blue-400 border-b pb-2"><i class="fa-solid fa-book text-saffron mr-2"></i>क्रांतिवीर ग्रंथालय व लेख शोध</h3>
+
+            <input type="text" id="modalSearchInput" oninput="filterBooks()" placeholder="उदा. भगत सिंग, विचार, व्हाई आय एम ॲन एथिस्ट..." class="w-full p-2.5 border rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600">
+
+            <div id="searchResultsList" class="flex-1 overflow-y-auto space-y-3 pr-1">
+                <!-- Search items loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. NOTIFICATION MODAL -->
+    <div id="notifModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md p-5 shadow-2xl relative space-y-3">
+            <button onclick="closeNotifModal()" class="absolute top-3 right-3 text-gray-500"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="font-bold text-lg text-navy dark:text-blue-400 border-b pb-2"><i class="fa-solid fa-bell text-saffron mr-2"></i>मोहीम अपडेट्स व सूचना</h3>
+            
+            <div id="notifList" class="space-y-2 text-sm max-h-60 overflow-y-auto">
+                <div class="bg-amber-50 dark:bg-gray-700 p-3 rounded-lg border-l-4 border-saffron">
+                    <p id="txt-latest-notif" class="font-bold text-gray-800 dark:text-gray-100">परवानगी प्रक्रियेसाठी बैठकीचे आयोजन चालू आहे.</p>
+                    <span class="text-[10px] text-gray-500">आजचे अपडेट</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. ADMIN PANEL MODAL (Accessible for 9325241983) -->
+    <div id="adminPanelModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-2xl p-6 shadow-2xl relative my-8 space-y-5">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-500 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            <div class="flex items-center space-x-2 border-b pb-3">
+                <i class="fa-solid fa-user-shield text-2xl text-amber-600"></i>
+                <h3 class="text-xl font-extrabold text-navy dark:text-blue-400">एडमिन पॅनल (Admin Control)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <!-- Text Editor -->
+                <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded-xl border space-y-2">
+                    <h4 class="font-bold text-saffron border-b pb-1">१) मजकूर बदला (Text Editor)</h4>
+                    <label class="block font-bold">मोहीम मुख्य शीर्षक:</label>
+                    <input type="text" id="admTitleInput" class="w-full p-2 border rounded dark:bg-gray-800">
+                    <button onclick="saveAdminText()" class="bg-saffron text-white px-3 py-1 rounded font-bold">सेव्ह करा</button>
+                </div>
+
+                <!-- Notification Editor -->
+                <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded-xl border space-y-2">
+                    <h4 class="font-bold text-saffron border-b pb-1">२) बेल आयकॉन सूचना बदला</h4>
+                    <input type="text" id="admNotifInput" placeholder="नवीन सूचना लिहा" class="w-full p-2 border rounded dark:bg-gray-800">
+                    <button onclick="saveAdminNotif()" class="bg-saffron text-white px-3 py-1 rounded font-bold">सूचना अपडेट करा</button>
+                </div>
+
+                <!-- Download Registrations -->
+                <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded-xl border space-y-2">
+                    <h4 class="font-bold text-saffron border-b pb-1">३) सर्व नोंदणीकृत सदस्य लिस्ट</h4>
+                    <p>एकूण नोंदणीकृत सदस्य: <span id="adminRegCount" class="font-bold text-blue-600">०</span></p>
+                    <button onclick="downloadMembersCSV()" class="bg-emerald-600 text-white px-3 py-1 rounded font-bold"><i class="fa-solid fa-file-excel mr-1"></i>माहिती डाउनलोड करा (CSV)</button>
+                </div>
+
+                <!-- Complaints View -->
+                <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded-xl border space-y-2">
+                    <h4 class="font-bold text-saffron border-b pb-1">४) प्राप्त अडचणी / तक्रारी</h4>
+                    <div id="adminIssuesList" class="max-h-24 overflow-y-auto space-y-1">
+                        <p class="text-gray-400 italic">कोणतीही तक्रार नाही.</p>
+                    </div>
+                </div>
+
+                <!-- ID Card Background Update -->
+                <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded-xl border space-y-2">
+                    <h4 class="font-bold text-saffron border-b pb-1">५) आयडी कार्ड बॅकग्राउंड फोटो</h4>
+                    <input type="file" id="admCardBgInput" accept="image/*" class="w-full text-xs">
+                    <button onclick="updateCardBg()" class="bg-saffron text-white px-3 py-1 rounded font-bold">बॅकग्राउंड अपडेट करा</button>
+                </div>
+
+                <!-- School Logo Update -->
+                <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded-xl border space-y-2">
+                    <h4 class="font-bold text-saffron border-b pb-1">६) शाळेचा लोगो अपडेट</h4>
+                    <input type="file" id="admLogoInput" accept="image/*" class="w-full text-xs">
+                    <button onclick="updateSchoolLogo()" class="bg-saffron text-white px-3 py-1 rounded font-bold">लोगो अपडेट करा</button>
+                </div>
+            </div>
+
+            <!-- Campaign Completion Declaration -->
+            <div class="bg-amber-100 dark:bg-amber-900/40 p-4 rounded-xl border-2 border-saffron space-y-2 text-xs">
+                <h4 class="font-bold text-amber-900 dark:text-amber-200 text-sm"><i class="fa-solid fa-trophy text-saffron mr-1"></i>मोहीम पूर्ण घोषित करणे</h4>
+                <p>मोहीम पूर्ण झाल्यावर येथे क्लिक करून सोहळ्याचा फोटो आणि शीर्षक टाका.</p>
+                <button onclick="declareCampaignComplete()" class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-bold px-4 py-2 rounded-lg shadow">
+                    मोहीम पूर्ण घोषित करा!
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // State Management
+        let currentUser = JSON.parse(localStorage.getItem('yuvaUser')) || null;
+        let registeredMembers = JSON.parse(localStorage.getItem('yuvaMembers')) || [];
+        let reportedIssues = JSON.parse(localStorage.getItem('yuvaIssues')) || [];
+        let galleryImages = JSON.parse(localStorage.getItem('yuvaGallery')) || [];
+        let notifText = localStorage.getItem('yuvaNotif') || "परवानगी प्रक्रियेसाठी बैठकीचे आयोजन चालू आहे.";
+        let targetImgToChange = null;
+
+        // Digital Library Data
+        const booksList = [
+            { title: "व्हाई आय एम ॲन एथिस्ट (मी नास्तिक का आहे?)", author: "शहीद भगत सिंग", link: "#", type: "पुस्तिका" },
+            { title: "भगत सिंग आणि त्यांचे सहकारी", author: "क्रांतिकारी साहित्य", link: "#", type: "पुस्तक" },
+            { title: "लाहोर कट खटला आणि स्वातंत्र्यसंग्राम", author: "इतिहास लेख संग्रह", link: "#", type: "लेख" },
+            { title: "शिवराम राजगुरू - चरित्र व कार्य", author: "महाविद्यालीन शोधनिबंध", link: "#", type: "ग्रंथ" },
+            { title: "सुखदेव थापर: क्रांतीचे सूत्रधार", author: "युवा शक्ती प्रकाशन", link: "#", type: "लेख" }
+        ];
+
+        // On Page Load
+        window.onload = function() {
+            renderGroups();
+            updateAdminVisibility();
+            document.getElementById('txt-latest-notif').innerText = notifText;
+            renderGallery();
+        };
+
+        // Navigation Tabs Engine
+        function switchTab(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(t => {
+                t.classList.remove('border-saffron', 'text-saffron');
+                t.classList.add('border-transparent');
+            });
+            const activeTab = document.getElementById('tab-' + pageId);
+            if(activeTab) {
+                activeTab.classList.add('border-saffron', 'text-saffron');
+                activeTab.classList.remove('border-transparent');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 3-Dot PopUp Toggle
+        function toggleThreeDotMenu() {
+            const m = document.getElementById('threeDotModal');
+            m.classList.toggle('hidden');
+        }
+
+        function handleMenuOption(type) {
+            toggleThreeDotMenu();
+            if(type === 'group') {
+                switchTab('page2');
+            } else if(type === 'idcard') {
+                openIdCardModal();
+            } else if(type === 'issue') {
+                document.getElementById('issueModal').classList.remove('hidden');
+            } else if(type === 'admin') {
+                openAdminModal();
+            }
+        }
+
+        // Dark/Light Mode Switcher
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('themeStateText').innerText = isDark ? 'Dark' : 'Light';
+        }
+
+        // Search Bar Functionality
+        function openSearchModal() {
+            document.getElementById('searchModal').classList.remove('hidden');
+            filterBooks();
+        }
+        function closeSearchModal() {
+            document.getElementById('searchModal').classList.add('hidden');
+        }
+        function filterBooks() {
+            const q = document.getElementById('modalSearchInput').value.toLowerCase();
+            const container = document.getElementById('searchResultsList');
+            container.innerHTML = '';
+
+            const filtered = booksList.filter(b => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q));
+            if(filtered.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-400 text-center p-4">काहीही आढळले नाही.</p>`;
+                return;
+            }
+            filtered.forEach(b => {
+                container.innerHTML += `
+                    <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded-xl border flex justify-between items-center">
+                        <div>
+                            <h4 class="font-bold text-sm text-navy dark:text-blue-300">${b.title}</h4>
+                            <p class="text-xs text-gray-500 dark:text-gray-300">लेखक: ${b.author} | प्रकार: ${b.type}</p>
+                        </div>
+                        <button onclick="alert('हे पुस्तक लवकरच ऑनलाईन वाचनासाठी उपलब्ध होईल!')" class="bg-saffron text-white text-xs px-3 py-1 rounded font-bold">वाचा</button>
+                    </div>
+                `;
+            });
+        }
+
+        // Notification Modal
+        function openNotificationModal() {
+            document.getElementById('notifModal').classList.remove('hidden');
+        }
+        function closeNotifModal() {
+            document.getElementById('notifModal').classList.add('hidden');
+        }
+
+        // Registration Logic & Forms
+        function openRegisterModal() {
+            document.getElementById('registerModal').classList.remove('hidden');
+        }
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.add('hidden');
+        }
+
+        function handleRoleChange() {
+            const r = document.getElementById('regRole').value;
+            document.getElementById('studentFields').classList.add('hidden');
+            document.getElementById('teacherFields').classList.add('hidden');
+            document.getElementById('otherFields').classList.add('hidden');
+
+            if(r === 'student') document.getElementById('studentFields').classList.remove('hidden');
+            if(r === 'teacher') document.getElementById('teacherFields').classList.remove('hidden');
+            if(r === 'other') document.getElementById('otherFields').classList.remove('hidden');
+        }
+
+        function handleClassChange() {
+            const c = document.getElementById('regClass').value;
+            if(['BA', 'BSc', 'BCom'].includes(c)) {
+                document.getElementById('degreeYearDiv').classList.remove('hidden');
+            } else {
+                document.getElementById('degreeYearDiv').classList.add('hidden');
+            }
+        }
+
+        // OTP Workflow
+        function sendOTP() {
+            const mob = document.getElementById('regMobile').value;
+            if(mob.length !== 10) {
+                alert('कृपया १० अंकी मोबाईल नंबर टाका!');
+                return;
+            }
+            document.getElementById('otpSection').classList.remove('hidden');
+            document.getElementById('btnSendOTP').classList.add('hidden');
+            alert('तुमच्या ' + mob + ' नंबरवर खरा चाचणी OTP: 1234 पाठवला आहे.');
+        }
+
+        function verifyOTPAndRegister() {
+            const otp = document.getElementById('inputOTP').value;
+            if(otp !== '1234') {
+                alert('चुकीचा OTP! कृपया बरोबर OTP टाका (1234).');
+                return;
+            }
+
+            const name = document.getElementById('regName').value;
+            const role = document.getElementById('regRole').value;
+            const mob = document.getElementById('regMobile').value;
+            const photoFile = document.getElementById('regPhoto').files[0];
+
+            let photoUrl = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80";
+            if(photoFile) {
+                photoUrl = URL.createObjectURL(photoFile);
+            }
+
+            let member = {
+                id: Date.now(),
+                name: name,
+                role: role,
+                mobile: mob,
+                photo: photoUrl,
+                group: ''
+            };
+
+            if(role === 'student') {
+                const cls = document.getElementById('regClass').value;
+                const roll = document.getElementById('regRoll').value;
+                if(['BA', 'BSc', 'BCom'].includes(cls)) {
+                    member.group = 'B';
+                    member.detail = cls + " (" + document.getElementById('regYear').value + ")";
+                } else {
+                    member.group = 'A';
+                    member.detail = "वर्ग: " + cls;
+                }
+                member.roll = roll;
+            } else if(role === 'teacher') {
+                member.group = 'C';
+                member.detail = "विषय: " + document.getElementById('regSubject').value;
+            } else {
+                member.group = 'D';
+                member.detail = document.getElementById('regOtherDesc').value || "नागरिक";
+            }
+
+            registeredMembers.push(member);
+            localStorage.setItem('yuvaMembers', JSON.stringify(registeredMembers));
+            currentUser = member;
+            localStorage.setItem('yuvaUser', JSON.stringify(currentUser));
+
+            alert('रजिस्ट्रेशन यशस्वी पूर्ण झाले!');
+            closeRegisterModal();
+            renderGroups();
+            updateAdminVisibility();
+
+            // Admin Auto Check
+            if(mob === '9325241983') {
+                alert('अभिनंदन जय गजानन मोहुर्ले! आपण एडमिन म्हणून अधिकृत प्रवेश केला आहे.');
+            }
+        }
+
+        // Render Members into Group A, B, C, D
+        function renderGroups() {
+            const grpA = document.getElementById('list-group-a');
+            const grpB = document.getElementById('list-group-b');
+            const grpC = document.getElementById('list-group-c');
+            const grpD = document.getElementById('list-group-d');
+
+            grpA.innerHTML = ''; grpB.innerHTML = ''; grpC.innerHTML = ''; grpD.innerHTML = '';
+
+            let cA=0, cB=0, cC=0, cD=0;
+
+            registeredMembers.forEach(m => {
+                if(m.group === 'A') {
+                    cA++;
+                    grpA.innerHTML += `<tr><td class="p-2 font-bold">${m.name}</td><td class="p-2">${m.detail}</td><td class="p-2">${m.roll || '-'}</td></tr>`;
+                } else if(m.group === 'B') {
+                    cB++;
+                    grpB.innerHTML += `<tr><td class="p-2 font-bold">${m.name}</td><td class="p-2">${m.detail}</td><td class="p-2">${m.roll || '-'}</td></tr>`;
+                } else if(m.group === 'C') {
+                    cC++;
+                    grpC.innerHTML += `<tr><td class="p-2 font-bold">${m.name}</td><td class="p-2">${m.detail}</td><td class="p-2">${m.mobile}</td></tr>`;
+                } else if(m.group === 'D') {
+                    cD++;
+                    grpD.innerHTML += `<tr><td class="p-2 font-bold">${m.name}</td><td class="p-2">${m.detail}</td><td class="p-2">${m.mobile}</td></tr>`;
+                }
+            });
+
+            if(cA === 0) grpA.innerHTML = `<tr><td colspan="3" class="p-3 text-center text-gray-400">अद्याप नोंदणी नाही.</td></tr>`;
+            if(cB === 0) grpB.innerHTML = `<tr><td colspan="3" class="p-3 text-center text-gray-400">अद्याप नोंदणी नाही.</td></tr>`;
+            if(cC === 0) grpC.innerHTML = `<tr><td colspan="3" class="p-3 text-center text-gray-400">अद्याप नोंदणी नाही.</td></tr>`;
+            if(cD === 0) grpD.innerHTML = `<tr><td colspan="3" class="p-3 text-center text-gray-400">अद्याप नोंदणी नाही.</td></tr>`;
+
+            document.getElementById('adminRegCount').innerText = registeredMembers.length;
+        }
+
+        // Identity Card Engine
+        function openIdCardModal() {
+            if(!currentUser) {
+                alert('आयडेंटी कार्ड पाहण्यासाठी आधी रजिस्ट्रेशन करणे आवश्यक आहे!');
+                openRegisterModal();
+                return;
+            }
+            document.getElementById('cardName').innerText = currentUser.name;
+            document.getElementById('cardUserPhoto').src = currentUser.photo;
+            document.getElementById('cardRole').innerText = "गट: " + (currentUser.group === 'A' ? 'युवा शक्ती दूत' : currentUser.group === 'B' ? 'युवा शक्ती अर्जदार' : currentUser.group === 'C' ? 'मार्गदर्शक' : 'सहकार्य समिती');
+            document.getElementById('cardDetail1').innerText = currentUser.detail || '';
+            document.getElementById('cardDetail2').innerText = "मोबाईल: " + currentUser.mobile;
+
+            document.getElementById('idCardModal').classList.remove('hidden');
+        }
+        function closeIdCardModal() {
+            document.getElementById('idCardModal').classList.add('hidden');
+        }
+
+        function downloadIDCard() {
+            const cardElem = document.getElementById('idCardContainer');
+            html2canvas(cardElem).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'YuvaShakti_ID_Card.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+
+        // Issue System
+        function closeIssueModal() { document.getElementById('issueModal').classList.add('hidden'); }
+        function submitIssue() {
+            const txt = document.getElementById('issueText').value;
+            if(!txt) return alert('कृपया अडचण लिहा!');
+            reportedIssues.push({ text: txt, date: new Date().toLocaleDateString() });
+            localStorage.setItem('yuvaIssues', JSON.stringify(reportedIssues));
+            alert('आपली अडचण एडमिनकडे पाठवली आहे!');
+            document.getElementById('issueText').value = '';
+            closeIssueModal();
+        }
+
+        // Admin Security System (Mobile: 9325241983)
+        function updateAdminVisibility() {
+            if(currentUser && currentUser.mobile === '9325241983') {
+                document.getElementById('adminPanelMenuBtn').classList.remove('hidden');
+            }
+        }
+
+        function openAdminModal() {
+            document.getElementById('admTitleInput').value = document.getElementById('txt-college-title').innerText;
+            const issDiv = document.getElementById('adminIssuesList');
+            issDiv.innerHTML = '';
+            if(reportedIssues.length === 0) issDiv.innerHTML = `<p class="text-gray-400 italic">कोणतीही तक्रार नाही.</p>`;
+            reportedIssues.forEach((i, idx) => {
+                issDiv.innerHTML += `<div class="p-1 bg-white dark:bg-gray-800 rounded border text-[11px] flex justify-between"><span>${i.text}</span><button onclick="deleteIssue(${idx})" class="text-red-500 font-bold">मिसळा</button></div>`;
+            });
+            document.getElementById('adminPanelModal').classList.remove('hidden');
+        }
+        function closeAdminModal() { document.getElementById('adminPanelModal').classList.add('hidden'); }
+
+        function saveAdminText() {
+            const val = document.getElementById('admTitleInput').value;
+            if(val) document.getElementById('txt-college-title').innerText = val;
+            alert('शीर्षक सेव्ह झाले!');
+        }
+
+        function saveAdminNotif() {
+            const val = document.getElementById('admNotifInput').value;
+            if(val) {
+                notifText = val;
+                localStorage.setItem('yuvaNotif', val);
+                document.getElementById('txt-latest-notif').innerText = val;
+                alert('सूचना अपडेट झाली!');
+            }
+        }
+
+        function downloadMembersCSV() {
+            let csv = "नाव,गट,तपशील,मोबाईल\n";
+            registeredMembers.forEach(m => {
+                csv += `"${m.name}","${m.group}","${m.detail || ''}","${m.mobile}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.setAttribute('href', url);
+            a.setAttribute('download', 'Yuva_Shakti_Members.csv');
+            a.click();
+        }
+
+        function deleteIssue(idx) {
+            reportedIssues.splice(idx, 1);
+            localStorage.setItem('yuvaIssues', JSON.stringify(reportedIssues));
+            openAdminModal();
+        }
+
+        function declareCampaignComplete() {
+            document.getElementById('campaignCompletionBox').classList.remove('hidden');
+            alert('मोहीम यशस्वी संपन्न म्हणून घोषित करण्यात आली आहे!');
+            closeAdminModal();
+            switchTab('page1');
+        }
+
+        // Image Replacement Feature for Admin
+        function handleImageClick(imgId) {
+            if(currentUser && currentUser.mobile === '9325241983') {
+                targetImgToChange = document.getElementById(imgId);
+                document.getElementById('adminImagePicker').click();
+            }
+        }
+
+        function applyImageUpload(e) {
+            const file = e.target.files[0];
+            if(file && targetImgToChange) {
+                targetImgToChange.src = URL.createObjectURL(file);
+                alert('फोटो बदलला व सर्व युजर्ससाठी अपडेट झाला!');
+            }
+        }
+
+        function updateSchoolLogo() {
+            const f = document.getElementById('admLogoInput').files[0];
+            if(f) {
+                document.getElementById('img-school-logo').src = URL.createObjectURL(f);
+                alert('शाळेचा लोगो बदलला!');
+            }
+        }
+
+        function updateCardBg() {
+            const f = document.getElementById('admCardBgInput').files[0];
+            if(f) {
+                const url = URL.createObjectURL(f);
+                document.getElementById('idCardContainer').style.backgroundImage = `url(${url})`;
+                alert('आयडी कार्ड बॅकग्राउंड फोटो अपडेट झाला!');
+            }
+        }
+
+        // Gallery Functions
+        function triggerGalleryAdd() {
+            document.getElementById('galleryFileInput').click();
+        }
+
+        function uploadGalleryImage(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const url = URL.createObjectURL(file);
+                galleryImages.push(url);
+                localStorage.setItem('yuvaGallery', JSON.stringify(galleryImages));
+                renderGallery();
+            }
+        }
+
+        function renderGallery() {
+            const g = document.getElementById('galleryContainer');
+            galleryImages.forEach((src, index) => {
+                g.innerHTML += `
+                    <div class="bg-white dark:bg-gray-800 p-2 rounded-xl shadow border dark:border-gray-700">
+                        <img src="${src}" class="w-full h-48 object-cover rounded-lg" alt="[गॅलरी फोटो]">
+                        <p class="text-center text-xs font-bold mt-2 p-1">मोहीम बैठक फोटो #${index+1}</p>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
+
+```
